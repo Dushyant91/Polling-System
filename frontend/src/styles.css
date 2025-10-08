@@ -1,0 +1,380 @@
+/* --- Global Styles & Variables --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #7c3aed;
+    --primary-gradient: linear-gradient(to right, #8b5cf6, #6366f1);
+    --primary-light: #f5f3ff;
+    --dark-gray: #374151;
+    --medium-gray: #6b7280;
+    --light-gray: #e5e7eb;
+    --light-border: #d1d5db;
+    --background-color: #f8fafc;
+    --white: #ffffff;
+    --success: #10b981;
+    --danger: #ef4444;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--dark-gray);
+    line-height: 1.6;
+}
+
+/* --- Layout Containers --- */
+.centered-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+.main-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* --- General Components (Buttons, Forms, Cards) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--dark-gray);
+    border: 1px solid var(--light-border);
+}
+
+.card {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    text-align: left;
+}
+
+/* --- Welcome/Role Selection Screen --- */
+.brand-tag {
+    background: var(--primary-gradient);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+
+.welcome-header {
+    font-size: 42px;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.welcome-subheader {
+    font-size: 18px;
+    color: var(--medium-gray);
+    max-width: 450px;
+    margin-bottom: 40px;
+}
+
+.role-selection {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.role-card {
+    background: var(--white);
+    padding: 24px;
+    border: 2px solid var(--light-border);
+    border-radius: var(--border-radius-lg);
+    width: 280px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.role-card:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-4px);
+}
+
+.role-card.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.role-card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.role-card p {
+    font-size: 14px;
+    color: var(--medium-gray);
+}
+
+
+/* --- Poll Creation Form --- */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.form-group textarea,
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--light-border);
+    border-radius: var(--border-radius-md);
+    font-size: 16px;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.options-editor .option-input {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.option-input .option-number {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+
+/* --- Live Poll View --- */
+.poll-view-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.poll-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.poll-card {
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    overflow: hidden; /* To keep progress bars contained */
+}
+
+.poll-question {
+    background-color: var(--dark-gray);
+    color: var(--white);
+    padding: 20px 24px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.poll-options {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.poll-option {
+    border: 1px solid var(--light-border);
+    border-radius: var(--border-radius-md);
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.option-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.option-number-circle {
+    background-color: var(--primary-color);
+    color: var(--white);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.option-percentage {
+    font-weight: 600;
+}
+
+.progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: var(--primary-light);
+    z-index: 1;
+    border-radius: var(--border-radius-md);
+    transition: width 0.5s ease-in-out;
+}
+
+/* --- Floating Chat Button & Widget --- */
+.chat-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    box-shadow: var(--box-shadow);
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.chat-fab svg {
+    width: 32px;
+    height: 32px;
+}
+
+.chat-widget {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 360px;
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    z-index: 999;
+    overflow: hidden;
+}
+
+.chat-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--light-border);
+}
+
+.tab-button {
+    flex: 1;
+    padding: 14px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--medium-gray);
+    border: none;
+    background: none;
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.tab-content {
+    padding: 16px;
+    min-height: 200px; /* Example height */
+}
+
+/* --- Participants List --- */
+.participants-list ul {
+    list-style: none;
+}
+
+.participant-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.participant-item .kick-out-btn {
+    color: var(--danger);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+
+/* --- Poll History --- */
+.page-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.history-item {
+    margin-bottom: 30px;
+}
+
+.history-item h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+/* --- Student-specific selection style --- */
+.poll-option.selected {
+  border-color: var(--primary-color);
+  background-color: var(--primary-light);
+}
