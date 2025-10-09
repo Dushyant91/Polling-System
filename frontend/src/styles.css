@@ -378,3 +378,8 @@ body {
   border-color: var(--primary-color);
   background-color: var(--primary-light);
 }
+
+/* --- Style for Correct Answer in History --- */
+.poll-option.correct-answer {
+  border: 2px solid var(--success);
+}
